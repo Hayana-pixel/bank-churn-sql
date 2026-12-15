@@ -137,13 +137,6 @@ SELECT cm.customer_id,
 	   cm.estimated_salary
 FROM Churn_modelling cm;
 
-
-
-SELECT count(*) FROM churn_modelling;
-SELECT count(*) FROM customers;
-SELECT count(*) FROM bank_accounts;
-
-
 SELECT AVG (credit_score) FROM bank_accounts;
 SELECT MIN (AGE) FROM customers;
 SELECT MAX (AGE) FROM customers;
@@ -191,7 +184,7 @@ ORDER BY averege_salary DESC
 -- Գտնել յուրաքանչյուր երկրի համար ակտիվ  և ոչ ակտիվ  հաճախորդների ընդհանուր քանակը և նրանց հաշիվների միջին հաշվեկշիռը (AVG(balance)
 SELECT 
        COUNT(*) AS count_customers,
-      ROUND( AVG(b.balance):: NUMERIC,1) AS avrege_balance,
+      ROUND( AVG(b.balance):: NUMERIC,1) AS averege_balance,
        g.country_name,
      CASE
 	   WHEN c.status=1 THEN 'Active'
