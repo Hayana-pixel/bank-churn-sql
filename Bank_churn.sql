@@ -121,7 +121,7 @@ FROM bank_accounts b
 JOIN customers c ON c.customer_id=b.customer_id
 JOIN geography g ON g.country_id=c.country_id
 GROUP BY g.country_name
-ORDER BY averege_salary DESC
+ORDER BY average_salary DESC
 ;
 
 --4 Find the total number of active and inactive customers for each country and the average balance of their accounts (AVG(balance))
