@@ -34,72 +34,20 @@ ALTER TABLE customers
 RENAME COLUMN is_active_member TO status;
 ALTER TABLE customers 
 DROP COLUMN status_id;
+
 CREATE TABLE Bank_Accounts( 
     customer_id INT PRIMARY KEY REFERENCES customers(customer_id),
-    balance NUMERIC (9,2),
+    balance NUMERIC (12,2),
     credit_score INT,
     num_of_products INT,
     has_cr_card INT,
     estimated_salary NUMERIC (12,2)
 	);
 
-
-INSERT INTO customers  ( 
-     customer_id,
-     surname,
-	 gender,
-	 age, 
-	 exited,
-	 tenure
-	 )
-SELECT customer_id,
-       surname,
-	   gender,
-	   age,
-	   is_active_member,
-	   exited,
-	   tenure 
-FROM churn_modelling
-
-
-INSERT INTO geography (
-       country_name
-)
+INSERT INTO geography (country_name)
 SELECT DISTINCT geography
-FROM churn_modelling
+FROM churn_modelling;
 
-INSERT INTO Bank_Accounts(
-   customer_id,
-   balance,
-   credit_score,
-   num_of_products,
-   has_cr_card,
-   estimated_salary
-)
-SELECT customer_id,
-   balance,
-   credit_score,
-   num_of_products,
-   has_cr_card,
-   estimated_salary
-  FROM churn_modelling
-
-  INSERT INTO customers(
-     country_id
-  )
-  SELECT g.country_id
-  FROM geography g
-JOIN customers c ON c.country_id=g.country_id
-
-
-
-UPDATE customers c
-SET country_id= g.country_id
-FROM churn_modelling  cm
-JOIN geography g ON cm.geography=g.country_name 
-WHERE c.customer_id=cm.customer_id;
-
-TRUNCATE TABLE customers RESTART IDENTITY CASCADE;
 INSERT INTO customers  ( 
      customer_id,
      surname,
@@ -137,10 +85,6 @@ SELECT cm.customer_id,
 	   cm.estimated_salary
 FROM Churn_modelling cm;
 
-SELECT AVG (credit_score) FROM bank_accounts;
-SELECT MIN (AGE) FROM customers;
-SELECT MAX (AGE) FROM customers;
-
 --1 Offer a credit card to customers whose credit score is above average
 --  Այն հաճախորդների վարկային սքոռը միջինից բարձր է առաջարկել կրեդիտ քարտ
 SELECT c.customer_id,
@@ -171,7 +115,7 @@ JOIN bank_accounts b ON c.customer_id=b.customer_id
 
 --3 Show the average customer salary by country, sorted in descending order
 --  Ցույց ըստ քաղաքներ միջին աշխատավարձը հաճախորդների, դասավորել ըստ նվազման 
-SELECT ROUND (AVG (b.estimated_salary) :: numeric, 1) AS averege_salary,
+SELECT ROUND (AVG (b.estimated_salary) :: numeric, 1) AS average_salary,
             g.country_name 
 FROM bank_accounts b
 JOIN customers c ON c.customer_id=b.customer_id
@@ -184,7 +128,7 @@ ORDER BY averege_salary DESC
 -- Գտնել յուրաքանչյուր երկրի համար ակտիվ  և ոչ ակտիվ  հաճախորդների ընդհանուր քանակը և նրանց հաշիվների միջին հաշվեկշիռը (AVG(balance)
 SELECT 
        COUNT(*) AS count_customers,
-      ROUND( AVG(b.balance):: NUMERIC,1) AS averege_balance,
+      ROUND( AVG(b.balance):: NUMERIC,1) AS average_balance,
        g.country_name,
      CASE
 	   WHEN c.status=1 THEN 'Active'
